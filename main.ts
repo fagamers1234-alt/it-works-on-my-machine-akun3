@@ -18,6 +18,9 @@ function assertGate(text: string, label: string): void {
   if (text.trim().length === 0) {
     throw new Error(`${label}: entry must not be whitespace only`);
   }
+  if (text !== text.trim()) {
+    throw new Error(`${label}: entry must not start or end with whitespace`);
+  }
 }
 
 assertGate(ENTRY, "pre-write");
